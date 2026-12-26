@@ -1,0 +1,7 @@
+node_modules/
+coverage/
+# Private project notes and submission drafts
+.claude/
+STATUS.md
+HISTORY.md
+submission/

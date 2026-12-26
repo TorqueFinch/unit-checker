@@ -1,0 +1,11 @@
+{
+  "name": "unit-checker",
+  "version": "1.0.0",
+  "description": "Finds the first line in a worked calculation where the units go wrong.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test --experimental-test-coverage \"tests/*.test.js\""
+  }
+}

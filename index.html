@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Type your worked homework line by line. Unit Checker finds the first line where the units go wrong and explains why, without giving you the answer.">
+  <title>Unit Checker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231d4b3a'/%3E%3Cpath d='M4 8.5l3 3 5-7' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Unit Checker</h1>
+    <p>Type your work line by line. It finds the first line where the units go wrong and tells you why. It never gives you the answer.</p>
+  </header>
+
+  <main>
+    <section class="work" aria-labelledby="work-title">
+      <div class="work-head">
+        <h2 id="work-title"><label for="work">Your work</label></h2>
+        <div class="example">
+          <label for="example">Try an example</label>
+          <select id="example"><option value="">Choose one</option></select>
+        </div>
+      </div>
+      <div class="pad">
+        <ol id="gutter" class="gutter" aria-hidden="true"></ol>
+        <textarea id="work" maxlength="20000" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"
+          aria-describedby="work-help" placeholder="m = 2 kg"></textarea>
+      </div>
+      <p id="work-help" class="help">One equation per line. Give each symbol a unit first, like <code>m = 2 kg</code>, or <code>v : m/s</code> if you have no number.</p>
+      <button id="check" type="button" class="primary">Check my units</button>
+      <span class="keys">or press Ctrl + Enter</span>
+    </section>
+
+    <section class="result" aria-labelledby="result-title">
+      <h2 id="result-title">Result</h2>
+      <div id="verdict" class="verdict" role="status"><p>Nothing checked yet.</p></div>
+      <div id="hint-area" hidden>
+        <button id="hint-button" type="button" aria-expanded="false" aria-controls="hint">Show a hint</button>
+        <p id="hint" class="hint" hidden></p>
+      </div>
+      <div id="lines-area" hidden>
+        <h3>How I read each line</h3>
+        <ol id="lines" class="lines"></ol>
+      </div>
+    </section>
+
+    <section class="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">How to write things</h2>
+      <dl>
+        <div><dt><code>F = m*a</code></dt><dd>Multiply with <code>*</code>, divide with <code>/</code>, powers with <code>^</code>.</dd></div>
+        <div><dt><code>c = 4186 J/(kg*K)</code></dt><dd>Put brackets around units that share the bottom of a fraction.</dd></div>
+        <div><dt><code>0.5*m</code> or <code>(3 m)</code></dt><dd>If a letter is both your symbol and a unit, this shows which one you mean.</dd></div>
+        <div><dt><code># Problem 2</code></dt><dd>Starts a new problem and forgets the old symbols. A line of <code>---</code> does the same. Other lines that start with <code>#</code> are skipped.</dd></div>
+      </dl>
+      <p>Knows SI units with prefixes, plus in, ft, mi, lbf, psi, ksi, hp, BTU, degC, degF and more. It reads <code>lb</code> as a force; write <code>lbm</code> for a mass.</p>
+      <h3>What it can't tell you</h3>
+      <p>Matching units don't prove the answer is right. A wrong formula or a missing ½ can still have the right units, so check your method too.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Your work stays in this browser. Nothing is uploaded or saved.</p>
+  </footer>
+  <noscript><p class="noscript">This page needs JavaScript turned on to check your work.</p></noscript>
+</body>
+</html>
