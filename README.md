@@ -1,6 +1,6 @@
-# Unit Checker
+# UnitSlip
 
-Type your worked homework line by line. Unit Checker finds the first line where the units go wrong and explains why. It never gives you the answer.
+Type your worked homework line by line. UnitSlip finds the first line where the units go wrong and explains why. It never gives you the answer.
 
 **Try it:** https://torquefinch.github.io/unit-checker/
 
